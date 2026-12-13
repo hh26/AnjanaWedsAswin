@@ -1,46 +1,27 @@
-import React from 'react';
-import { motion, useReducedMotion } from 'motion/react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import border2Img from '../assets/custom/border-2.webp';
 
 /**
- * Woven Kanjeevaram / Mysore Korvai temple-triangle border divider.
+ * Woven crimson-and-gold border divider using border 2.png.
  */
 export const KorvaiBorder: React.FC<{
   topColor?: string;
   bottomColor?: string;
   goldColor?: string;
   flip?: boolean;
-}> = ({
-  topColor = '#7e1416',
-  bottomColor = '#0e4a3e',
-  goldColor = '#c9a24a',
-  flip = false,
-}) => {
+}> = ({ flip = false }) => {
   return (
     <div
       className="w-full overflow-hidden leading-none select-none"
       style={{ transform: flip ? 'scaleY(-1)' : undefined }}
       aria-hidden="true"
     >
-      <svg
-        viewBox="0 0 600 28"
-        preserveAspectRatio="none"
-        className="block w-full h-6 sm:h-7"
-      >
-        <rect width="600" height="28" fill={bottomColor} />
-        <rect width="600" height="5" fill={goldColor} />
-        <path
-          d={Array.from({ length: 20 })
-            .map((_, i) => {
-              const x = i * 30;
-              return `M${x},5 L${x + 15},23 L${x + 30},5 Z`;
-            })
-            .join(' ')}
-          fill={topColor}
-          stroke={goldColor}
-          strokeWidth="1.2"
-        />
-        <rect y="25" width="600" height="3" fill={goldColor} opacity="0.85" />
-      </svg>
+      <img
+        src={border2Img}
+        alt=""
+        className="block w-full h-6 sm:h-7 object-cover"
+      />
     </div>
   );
 };
@@ -79,10 +60,10 @@ export const MangoThoranam: React.FC = () => {
                 animate={
                   reduceMotion
                     ? undefined
-                    : { rotate: [-1.5, 1.5, -1.5] }
+                    : { rotate: [-4.5, 4.5, -4.5] }
                 }
                 transition={{
-                  duration: 3.6 + (idx % 3) * 0.5,
+                  duration: 2.8 + (idx % 3) * 0.4,
                   repeat: Infinity,
                   ease: 'easeInOut',
                   delay: idx * 0.14,
@@ -116,20 +97,30 @@ export const MangoThoranam: React.FC = () => {
 };
 
 /**
- * Traditional South Indian Kolam geometric divider that draws on as it enters view.
+ * Traditional South Indian Kolam geometric divider whose strokes draw in sync with page scroll.
  */
 export const KolamDivider: React.FC<{ color?: string }> = ({ color = '#9c7a2e' }) => {
+  const ref = useRef<HTMLDivElement>(null);
   const reduceMotion = useReducedMotion();
 
+  const { scrollYProgress } = useScroll({
+    target: ref,
+    offset: ['start 92%', 'start 50%'],
+  });
+
+  const lineScaleX = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const dashOffset = useTransform(scrollYProgress, [0, 1], [1, 0]);
+  const dotOpacity = useTransform(scrollYProgress, [0.35, 0.95], [0, 1]);
+
   return (
-    <div className="flex items-center justify-center gap-3 my-6 select-none" aria-hidden="true">
+    <div ref={ref} className="flex items-center justify-center gap-3 my-6 select-none" aria-hidden="true">
       <motion.div
         className="h-[1.5px] flex-1 max-w-[96px] origin-right"
-        style={{ backgroundColor: color }}
-        initial={reduceMotion ? { opacity: 0.45 } : { scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 0.55 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
+        style={{
+          backgroundColor: color,
+          opacity: 0.6,
+          scaleX: reduceMotion ? 1 : lineScaleX,
+        }}
       />
       <svg width="112" height="40" viewBox="0 0 112 40" fill="none">
         <motion.path
@@ -137,41 +128,36 @@ export const KolamDivider: React.FC<{ color?: string }> = ({ color = '#9c7a2e' }
           stroke={color}
           strokeWidth="1.8"
           fill="none"
-          initial={reduceMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0.2 }}
-          whileInView={reduceMotion ? { opacity: 1 } : { pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 1.35, ease: [0.23, 1, 0.32, 1] }}
+          pathLength={1}
+          strokeDasharray="1"
+          style={reduceMotion ? { strokeDashoffset: 0 } : { strokeDashoffset: dashOffset }}
         />
         <motion.circle
           cx="56"
           cy="20"
           r="3.8"
           fill={color}
-          initial={{ opacity: 0, scale: 0.6 }}
-          whileInView={{ opacity: 1, scale: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 0.5, delay: 0.45, ease: [0.23, 1, 0.32, 1] }}
+          style={reduceMotion ? undefined : { opacity: dotOpacity }}
         />
         <motion.path
           d="M22 20 Q32 8 42 20 Q32 32 22 20 Z M70 20 Q80 8 90 20 Q80 32 70 20 Z"
           stroke={color}
           strokeWidth="1.6"
           fill="none"
-          initial={reduceMotion ? { opacity: 0 } : { pathLength: 0, opacity: 0.2 }}
-          whileInView={reduceMotion ? { opacity: 1 } : { pathLength: 1, opacity: 1 }}
-          viewport={{ once: true, margin: '-60px' }}
-          transition={{ duration: 1.4, delay: 0.2, ease: [0.23, 1, 0.32, 1] }}
+          pathLength={1}
+          strokeDasharray="1"
+          style={reduceMotion ? { strokeDashoffset: 0 } : { strokeDashoffset: dashOffset }}
         />
-        <circle cx="12" cy="20" r="2.2" fill={color} />
-        <circle cx="100" cy="20" r="2.2" fill={color} />
+        <motion.circle cx="12" cy="20" r="2.2" fill={color} style={reduceMotion ? undefined : { opacity: dotOpacity }} />
+        <motion.circle cx="100" cy="20" r="2.2" fill={color} style={reduceMotion ? undefined : { opacity: dotOpacity }} />
       </svg>
       <motion.div
         className="h-[1.5px] flex-1 max-w-[96px] origin-left"
-        style={{ backgroundColor: color }}
-        initial={reduceMotion ? { opacity: 0.45 } : { scaleX: 0, opacity: 0 }}
-        whileInView={{ scaleX: 1, opacity: 0.55 }}
-        viewport={{ once: true, margin: '-60px' }}
-        transition={{ duration: 0.9, ease: [0.23, 1, 0.32, 1] }}
+        style={{
+          backgroundColor: color,
+          opacity: 0.6,
+          scaleX: reduceMotion ? 1 : lineScaleX,
+        }}
       />
     </div>
   );

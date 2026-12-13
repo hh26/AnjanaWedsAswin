@@ -1,7 +1,9 @@
 import React, { useRef } from 'react';
 import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
-import gopuramImg from '../assets/custom/gopuram.png';
-import inviteBackdropImg from '../assets/custom/invite-backdrop.png';
+import gopuramImg from '../assets/custom/gopuram.webp';
+import marriageImg from '../assets/custom/marriage.webp';
+import blueBgImg from '../assets/custom/blue-bg.jpg';
+import blueTextureImg from '../assets/custom/blue-texture.jpg';
 import { MangoThoranam } from './Motifs';
 import { AmbientParticles } from './AmbientParticles';
 
@@ -26,19 +28,29 @@ export const ParallaxHero: React.FC<ParallaxHeroProps> = ({
     offset: ['start start', 'end start'],
   });
 
-  const imageY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const gopuramY = useTransform(scrollYProgress, [0, 1], ['0%', '12%']);
+  const marriageY = useTransform(scrollYProgress, [0, 1], ['0%', '4%']);
   const textY = useTransform(scrollYProgress, [0, 1], ['0%', '-10%']);
 
   return (
     <section
       ref={containerRef}
-      className="relative overflow-hidden bg-[#f7ebd4] text-[#2b140f]"
+      className="relative overflow-hidden bg-[#042244] text-[#fbf3e2]"
     >
-      {/* Kalamkari parchment texture */}
+      {/* Royal blue background texture (blue-bg.jpg) + plaster texture overlay */}
       <div
-        className="pointer-events-none absolute inset-0 opacity-45 mix-blend-multiply"
+        className="pointer-events-none absolute inset-0 opacity-85"
         style={{
-          backgroundImage: `url(${inviteBackdropImg})`,
+          backgroundImage: `url(${blueBgImg})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 opacity-30 mix-blend-soft-light"
+        style={{
+          backgroundImage: `url(${blueTextureImg})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center',
         }}
@@ -50,39 +62,54 @@ export const ParallaxHero: React.FC<ParallaxHeroProps> = ({
         <MangoThoranam />
       </div>
 
-      <AmbientParticles kind="jasmine" />
+      <AmbientParticles kind="marigold" />
 
-      {/* Couple Header (Save the Date aesthetic from Aswin x Anjana Video) */}
+      {/* Couple Header */}
       <motion.div
         style={reduceMotion ? undefined : { y: textY }}
-        className="relative z-10 px-6 pt-3 pb-4 text-center"
+        className="relative z-10 px-6 pt-3 pb-2 text-center"
       >
-        <p className="font-script text-3xl sm:text-4xl text-[#8b1e20]">
+        <p className="font-script text-3xl sm:text-4xl text-[#ebd38a]">
           Save the Date
         </p>
-        <p className="font-display mt-1 text-xs sm:text-sm tracking-[0.2em] text-[#7e1416] uppercase">
+        <p className="font-display mt-1 text-xs sm:text-sm tracking-[0.2em] text-[#fbf3e2]/90 uppercase">
           {dateLine}
         </p>
-        <h2 className="font-display mt-3 text-3xl sm:text-4xl tracking-[0.1em] text-[#5a0f10]">
-          {groom.toUpperCase()} <span className="font-script text-3xl text-[#9c7a2e] lowercase px-1">&amp;</span> {bride.toUpperCase()}
+        <h2 className="font-display mt-3 text-2xl sm:text-3xl tracking-[0.09em] text-[#fbf3e2] text-balance">
+          {bride.toUpperCase()} <span className="font-script text-3xl text-[#ebd38a] lowercase px-1">&amp;</span> {groom.toUpperCase()}
         </h2>
-        <p className="font-serif-lyric mt-1.5 text-sm sm:text-base italic text-[#5a0f10]/85">
+        <p className="font-serif-lyric mt-1.5 text-sm sm:text-base italic text-[#ebd38a]">
           {cityLine}
         </p>
       </motion.div>
 
-      {/* Hand-Painted Kalamkari Temple Gopuram with Scroll Parallax */}
-      <div className="relative mx-auto w-full overflow-hidden px-4 pb-6 mix-blend-multiply">
-        <motion.div
-          style={reduceMotion ? undefined : { y: imageY }}
-          className="relative mx-auto max-w-md"
-        >
-          <img
-            src={gopuramImg}
-            alt="Kalamkari South Indian temple gopuram"
-            className="block w-full h-[340px] sm:h-[400px] object-contain mx-auto"
-          />
-        </motion.div>
+      {/* Gopuram with Marriage.png in Front (original colors, transparent PNGs, no halo) */}
+      <div className="relative mx-auto w-full overflow-hidden px-4 pb-8 pt-2">
+        <div className="relative mx-auto max-w-md">
+          {/* Gopuram Layer */}
+          <motion.div
+            style={reduceMotion ? undefined : { y: gopuramY }}
+            className="relative z-10"
+          >
+            <img
+              src={gopuramImg}
+              alt="Kalamkari South Indian temple gopuram"
+              className="block w-full h-[320px] sm:h-[380px] object-contain mx-auto brightness-[0.86] contrast-[1.04]"
+            />
+          </motion.div>
+
+          {/* Marriage.png Layer in front of the Gopuram */}
+          <motion.div
+            style={reduceMotion ? undefined : { y: marriageY }}
+            className="relative z-20 -mt-36 sm:-mt-44"
+          >
+            <img
+              src={marriageImg}
+              alt="Divine South Indian wedding procession in front of the gopuram"
+              className="block w-full max-w-[400px] h-auto object-contain mx-auto brightness-[0.86] contrast-[1.04] drop-shadow-[0_10px_24px_rgba(0,0,0,0.45)]"
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

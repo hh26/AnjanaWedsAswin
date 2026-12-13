@@ -1,55 +1,42 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform, useReducedMotion } from 'motion/react';
+import React from 'react';
+import engagementCoupleImg from '../assets/custom/engagement-couple.jpg';
 import { WEDDING_DATA } from '../data/wedding';
-import { AnimatedCeremonyArt } from './AnimatedCeremonyArt';
+import { KalamkariSlideFrame } from './KalamkariSlideFrame';
 import { KorvaiBorder } from './Motifs';
-import { ScrollReveal } from './ScrollReveal';
 
 export const MeetTheCouple: React.FC = () => {
-  const stageRef = useRef<HTMLDivElement>(null);
-  const reduceMotion = useReducedMotion();
-
-  const { scrollYProgress } = useScroll({
-    target: stageRef,
-    offset: ['start end', 'end start'],
-  });
-
-  // Gentle Thanjavur Thalaiyatti Bommai (nodding doll) sway linked to scroll
-  const tilt = useTransform(scrollYProgress, [0, 0.35, 0.65, 1], [-4, 3, -3, 2]);
-  const scale = useTransform(scrollYProgress, [0, 0.5, 1], [0.96, 1.02, 0.98]);
-
   return (
     <>
-      <KorvaiBorder topColor="#f8efe0" bottomColor="#0e4a3e" />
-      <section
-        ref={stageRef}
-        className="bg-[#0e4a3e] px-6 py-14 text-center text-[#fbf3e2]"
+      <KorvaiBorder topColor="#5a0f10" bottomColor="#042244" />
+      <KalamkariSlideFrame
+        bgColor="#042244"
+        className="px-6 py-14 text-center text-[#fbf3e2]"
       >
-        <ScrollReveal>
+        <div>
           <h2 className="font-display text-2xl sm:text-3xl tracking-[0.14em] text-[#ebd38a]">
             Meet the Bride &amp; Groom
           </h2>
-        </ScrollReveal>
 
-        <motion.div
-          style={reduceMotion ? undefined : { rotate: tilt, scale }}
-          className="mx-auto mt-7 w-60 sm:w-68 overflow-hidden rounded-2xl border-2 border-[#c9a24a]/75 bg-[#08332a] p-1.5 shadow-xl"
-        >
-          <div className="h-72 w-full overflow-hidden rounded-xl">
-            <AnimatedCeremonyArt kind="couple" />
+          <div className="mx-auto mt-7 w-72 sm:w-80 h-60 sm:h-68 overflow-hidden rounded-2xl border-2 border-[#c9a24a]/75 bg-[#042244] p-1.5 shadow-xl">
+            <div className="h-full w-full overflow-hidden rounded-xl">
+              <img
+                src={engagementCoupleImg}
+                alt="Lakshmi Krishna and Aswin"
+                className="h-full w-full object-cover object-[50%_58%] scale-[1.18]"
+                loading="lazy"
+              />
+            </div>
           </div>
-        </motion.div>
 
-        <ScrollReveal delay={0.1}>
-          <p className="font-script mt-6 text-4xl text-[#ebd38a]">
+          <p className="font-display mt-6 text-2xl sm:text-3xl tracking-[0.08em] text-[#ebd38a]">
             {WEDDING_DATA.couple.brideFull} &amp; {WEDDING_DATA.couple.groomFull}
           </p>
           <p className="mx-auto mt-3 max-w-md font-serif-lyric text-base italic leading-relaxed text-[#fbf3e2]/90">
             {WEDDING_DATA.couple.storyNote}
           </p>
-        </ScrollReveal>
-      </section>
-      <KorvaiBorder topColor="#0e4a3e" bottomColor="#fbf3e2" />
+        </div>
+      </KalamkariSlideFrame>
+      <KorvaiBorder topColor="#5a0f10" bottomColor="#042244" />
     </>
   );
 };

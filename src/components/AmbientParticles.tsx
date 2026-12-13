@@ -5,13 +5,13 @@ interface AmbientParticlesProps {
 }
 
 const ITEMS = [
-  { left: '8%', dur: '11s', delay: '-1s', drift: '28px', size: 10 },
-  { left: '21%', dur: '14s', delay: '-5s', drift: '-22px', size: 12 },
-  { left: '36%', dur: '10s', delay: '-3s', drift: '18px', size: 9 },
-  { left: '52%', dur: '13s', delay: '-7s', drift: '-30px', size: 11 },
-  { left: '68%', dur: '12s', delay: '-2s', drift: '24px', size: 10 },
-  { left: '83%', dur: '15s', delay: '-6s', drift: '-18px', size: 12 },
-  { left: '92%', dur: '11.5s', delay: '-4s', drift: '-26px', size: 9 },
+  { left: '8%', dur: '11s', delay: '-1s', drift: '28px', size: 15 },
+  { left: '21%', dur: '14s', delay: '-5s', drift: '-22px', size: 17 },
+  { left: '36%', dur: '10.5s', delay: '-3s', drift: '18px', size: 14 },
+  { left: '52%', dur: '13s', delay: '-7s', drift: '-30px', size: 16 },
+  { left: '68%', dur: '12s', delay: '-2s', drift: '24px', size: 15 },
+  { left: '83%', dur: '15s', delay: '-6s', drift: '-18px', size: 17 },
+  { left: '92%', dur: '11.5s', delay: '-4s', drift: '-26px', size: 14 },
 ];
 
 export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ kind }) => {
@@ -26,8 +26,8 @@ export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ kind }) => {
               {
                 left: item.left,
                 top: `${10 + (idx * 13) % 75}%`,
-                width: `${item.size * 0.65}px`,
-                height: `${item.size * 0.65}px`,
+                width: `${item.size * 0.45}px`,
+                height: `${item.size * 0.45}px`,
                 boxShadow: '0 0 12px 3px rgba(253, 230, 138, 0.55)',
                 '--dur': `${2.6 + (idx % 3) * 0.8}s`,
                 '--delay': `${idx * -0.7}s`,
@@ -42,15 +42,15 @@ export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ kind }) => {
   if (kind === 'lanterns') {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
-        {ITEMS.slice(0, 5).map((item, idx) => (
+        {ITEMS.slice(0, 6).map((item, idx) => (
           <div
             key={idx}
-            className="animate-lantern absolute bottom-10"
+            className="animate-lantern absolute bottom-20"
             style={
               {
                 left: item.left,
                 '--dur': `${13 + idx * 1.5}s`,
-                '--delay': `${idx * -2.8}s`,
+                '--delay': `${idx * -2.6}s`,
                 '--drift-x': item.drift,
               } as React.CSSProperties
             }
@@ -62,31 +62,37 @@ export const AmbientParticles: React.FC<AmbientParticlesProps> = ({ kind }) => {
     );
   }
 
-  const colorMap = {
-    petals: '#e11d48',
-    marigold: '#f59e0b',
-    jasmine: '#fef3c7',
-  };
-
+  // Falling golden-yellow marigold flowers (behind card text)
   return (
-    <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+    <div className="pointer-events-none absolute inset-0 overflow-hidden z-0" aria-hidden="true">
       {ITEMS.map((item, idx) => (
-        <span
+        <svg
           key={idx}
-          className="animate-petal absolute top-0 rounded-tl-full rounded-br-full"
+          viewBox="0 0 24 24"
+          className="animate-petal absolute top-0"
           style={
             {
               left: item.left,
               width: `${item.size}px`,
-              height: `${item.size * 0.72}px`,
-              backgroundColor: colorMap[kind],
-              opacity: 0.72,
+              height: `${item.size}px`,
               '--dur': item.dur,
               '--delay': item.delay,
               '--drift-x': item.drift,
             } as React.CSSProperties
           }
-        />
+        >
+          <g fill="#f59e0b">
+            <circle cx="12" cy="5" r="4" />
+            <circle cx="17" cy="7.5" r="4" />
+            <circle cx="18.5" cy="13" r="4" />
+            <circle cx="15" cy="18" r="4" />
+            <circle cx="9" cy="18" r="4" />
+            <circle cx="5.5" cy="13" r="4" />
+            <circle cx="7" cy="7.5" r="4" />
+          </g>
+          <circle cx="12" cy="12" r="5" fill="#fbbf24" />
+          <circle cx="12" cy="12" r="2.2" fill="#d97706" />
+        </svg>
       ))}
     </div>
   );

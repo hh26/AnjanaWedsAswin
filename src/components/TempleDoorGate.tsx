@@ -99,7 +99,7 @@ export const TempleDoorGate: React.FC<TempleDoorGateProps> = ({ bride, groom, on
           whileHover={reduceMotion ? undefined : { scale: 1.02 }}
           whileTap={reduceMotion ? undefined : { scale: 0.98 }}
           transition={{ duration: 0.3, ease: [0.23, 1, 0.32, 1] }}
-          className="group absolute z-10 flex flex-col items-center justify-center rounded-full border-2 border-[#ebd38a] bg-[#4a0c0e]/92 px-8 py-9 text-center shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd38a]"
+          className="group absolute z-10 flex aspect-square w-[264px] sm:w-[296px] flex-col items-center justify-center rounded-full border-2 border-[#ebd38a] bg-[#4a0c0e]/92 px-6 py-6 text-center shadow-[0_18px_50px_rgba(0,0,0,0.65)] backdrop-blur-sm cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#ebd38a]"
         >
           {/* Brass Temple Bell SVG with gentle ring swing */}
           <motion.svg
@@ -129,10 +129,10 @@ export const TempleDoorGate: React.FC<TempleDoorGateProps> = ({ bride, groom, on
             <circle cx="16" cy="24" r="2.2" fill="currentColor" />
           </motion.svg>
 
-          <span className="font-indic text-xs tracking-[0.2em] text-[#ebd38a]/90 uppercase">
-            ॐ शुभ विवाह
+          <span className="font-display text-xs tracking-[0.24em] text-[#ebd38a]/90 uppercase">
+            Shubha Vivaha
           </span>
-          <h1 className="font-display mt-2 text-2xl sm:text-3xl tracking-[0.14em] text-[#fbf3e2]">
+          <h1 className="font-display mt-2 max-w-[230px] text-lg sm:text-xl leading-snug tracking-[0.12em] text-[#fbf3e2]">
             {bride.toUpperCase()} &amp; {groom.toUpperCase()}
           </h1>
           <span className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#c9a24a]/70 bg-[#7e1416] px-5 py-1.5 text-xs font-medium tracking-[0.18em] text-[#ebd38a] uppercase">

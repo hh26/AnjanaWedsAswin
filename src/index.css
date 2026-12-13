@@ -30,6 +30,28 @@ body {
   background-color: var(--tex-bg);
 }
 
+::selection {
+  background-color: #ebd38a;
+  color: #042244;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #042244;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c9a24a;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #ebd38a;
+}
+
 .font-display {
   font-family: 'Marcellus SC', 'Marcellus', Georgia, serif;
 }
@@ -124,7 +146,17 @@ body {
   animation-delay: var(--delay, 0s);
 }
 
-/* Pointer-gated hover lifts */
+.quick-nav-label {
+  max-width: 0;
+  opacity: 0;
+  margin-left: 0;
+  transition:
+    max-width 220ms var(--ease-out),
+    opacity 180ms ease,
+    margin-left 220ms var(--ease-out);
+}
+
+/* Pointer-gated hover lifts & QuickNav label expand (desktop only; stays icon-only on phone/touch) */
 @media (hover: hover) and (pointer: fine) {
   .btn-temple {
     transition: transform 180ms var(--ease-out), background-color 180ms ease, box-shadow 180ms ease;
@@ -134,6 +166,13 @@ body {
   }
   .btn-temple:active {
     transform: scale(0.98);
+  }
+  .quick-nav-item:hover .quick-nav-label,
+  .quick-nav-item:focus-visible .quick-nav-label {
+    max-width: 72px;
+    opacity: 1;
+    margin-left: 8px;
+    padding-right: 4px;
   }
 }
 

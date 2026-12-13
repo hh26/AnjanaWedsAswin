@@ -3,10 +3,10 @@ import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import silkBackdropImg from './assets/artworks/silk-backdrop.jpg';
 import { CeremoniesOnePage } from './components/CeremoniesOnePage';
 import { CountdownFooter } from './components/CountdownFooter';
-import { HandsPageBreak } from './components/HandsPageBreak';
 import { MeetTheCouple } from './components/MeetTheCouple';
 import { MusicToggle } from './components/MusicToggle';
 import { ParallaxHero } from './components/ParallaxHero';
+import { QuickNav } from './components/QuickNav';
 import { SaveTheDateAndInvite } from './components/SaveTheDateAndInvite';
 import { TempleDoorGate } from './components/TempleDoorGate';
 import { ThingsAndTravel } from './components/ThingsAndTravel';
@@ -38,7 +38,7 @@ export function App() {
 
   return (
     <div className="relative min-h-screen w-full bg-[#5a0f10]">
-      {/* Full-bleed Kanjeevaram / Mysore Silk Backdrop on Desktop */}
+      {/* Full-bleed Kanjeevaram / Mysore Silk Saree Backdrop */}
       <div
         className="pointer-events-none fixed inset-0 z-0 opacity-75"
         style={{
@@ -60,11 +60,12 @@ export function App() {
         onOpen={() => setDoorOpened(true)}
       />
 
-      {/* Floating Serene Music Toggle */}
+      {/* Floating Quick-Jump Pill & Music Toggle */}
+      <QuickNav visible={doorOpened} />
       <MusicToggle autoStartSignal={doorOpened} />
 
-      {/* Centered Vertical Invitation Scroll Column */}
-      <main className="relative z-10 mx-auto min-h-screen w-full max-w-[540px] border-x border-[#c9a24a]/40 bg-[#fbf3e2] shadow-[0_0_65px_rgba(0,0,0,0.65)]">
+      {/* Centered Vertical Invitation Scroll Column (no border on first page) */}
+      <main className="relative z-10 mx-auto min-h-screen w-full max-w-[540px] bg-[#042244] shadow-[0_0_65px_rgba(0,0,0,0.65)]">
         {/* Gold Zari Scroll-Progress Thread (sticky top bar + left zari thread, visible on all screens) */}
         {!reduceMotion && (
           <div className="sticky top-0 z-30 h-0 w-full pointer-events-none" aria-hidden="true">
@@ -87,9 +88,6 @@ export function App() {
         />
 
         <SaveTheDateAndInvite />
-
-        {/* Hands Page-Break Transition (Gemini_Generated_Image (2)) */}
-        <HandsPageBreak />
 
         {/* All Functions on One Page (Nichiyadartham, Jaanavasam, Muhurtham, Reception) */}
         <CeremoniesOnePage />
