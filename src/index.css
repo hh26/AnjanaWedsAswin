@@ -1,0 +1,146 @@
+@import "tailwindcss";
+
+:root {
+  --primary: #7e1416;
+  --tex-bg: #5a0f10;
+  --deep: #0e4a3e;
+  --gold: #c9a24a;
+  --gold-hi: #ebd38a;
+  --gold-deep: #9c7a2e;
+  --light: #fbf3e2;
+  --parchment: #f5e8cf;
+  --ink: #2b140f;
+  --night: #02113e;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--tex-bg);
+  color: var(--ink);
+  font-family: 'Mukta', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background-color: var(--tex-bg);
+}
+
+.font-display {
+  font-family: 'Marcellus SC', 'Marcellus', Georgia, serif;
+}
+
+.font-script {
+  font-family: 'Great Vibes', cursive;
+}
+
+.font-serif-lyric {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-indic {
+  font-family: 'Noto Serif Kannada', 'Noto Serif Tamil', 'Noto Serif Devanagari', Georgia, serif;
+}
+
+/* Subtle parchment paper texture */
+.parchment-bg {
+  background-color: var(--light);
+  background-image: radial-gradient(rgba(156, 122, 46, 0.08) 1px, transparent 0),
+    radial-gradient(rgba(126, 20, 22, 0.04) 1px, transparent 0);
+  background-size: 28px 28px;
+  background-position: 0 0, 14px 14px;
+}
+
+/* Floating ambient particles (compositor-only transform & opacity) */
+@keyframes floatPetal {
+  0% {
+    transform: translate3d(0, -10vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.78;
+  }
+  88% {
+    opacity: 0.68;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, 36px), 105vh, 0) rotate(240deg);
+    opacity: 0;
+  }
+}
+
+@keyframes riseLantern {
+  0% {
+    transform: translate3d(0, 20px, 0) scale(0.92);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(var(--drift-x, -24px), -420px, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+@keyframes twinkleLight {
+  0%,
+  100% {
+    opacity: 0.35;
+    transform: scale(0.92);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+
+.animate-petal {
+  animation: floatPetal var(--dur, 12s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-lantern {
+  animation: riseLantern var(--dur, 14s) linear infinite;
+  animation-delay: var(--delay, 0s);
+  will-change: transform, opacity;
+}
+
+.animate-twinkle {
+  animation: twinkleLight var(--dur, 3.2s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* Pointer-gated hover lifts */
+@media (hover: hover) and (pointer: fine) {
+  .btn-temple {
+    transition: transform 180ms var(--ease-out), background-color 180ms ease, box-shadow 180ms ease;
+  }
+  .btn-temple:hover {
+    transform: translateY(-1px);
+  }
+  .btn-temple:active {
+    transform: scale(0.98);
+  }
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-petal,
+  .animate-lantern,
+  .animate-twinkle {
+    animation: none !important;
+    opacity: 0.5;
+  }
+}
