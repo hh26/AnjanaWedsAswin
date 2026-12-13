@@ -1,6 +1,6 @@
 import React, { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
-import { CalendarPlus, MapPin } from 'lucide-react';
+import { Calendar, CalendarPlus, Clock, MapPin } from 'lucide-react';
 import pallakImg from '../assets/custom/pallak.webp';
 import { WEDDING_DATA } from '../data/wedding';
 import { buildCalendarUrl, buildMapsUrl } from '../utils/links';
@@ -63,17 +63,27 @@ export const CeremoniesOnePage: React.FC = () => {
             {WEDDING_DATA.ceremonies.map((event, idx) => (
               <ScrollReveal key={event.id} delay={idx * 0.06}>
                 <article className="rounded-xl border border-[#ebd38a]/50 bg-[#072b54]/80 p-4 sm:p-5 text-left shadow-md backdrop-blur-[2px]">
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-display text-xl sm:text-2xl tracking-[0.1em] text-[#fbf3e2]">
-                      {event.title}
-                    </h3>
-                    <span className="rounded-full border border-[#ebd38a]/50 bg-[#042244]/85 px-3 py-1 text-[11px] font-semibold tracking-wider text-[#ebd38a]">
+                  <h3 className="font-display text-xl sm:text-2xl tracking-[0.1em] text-[#fbf3e2]">
+                    {event.title}
+                  </h3>
+
+                  <div className="mt-2 inline-flex flex-wrap items-center gap-x-2.5 gap-y-1 rounded-md border border-[#ebd38a]/30 bg-[#042244]/70 px-2.5 py-1 text-[11px] font-medium tracking-wider text-[#ebd38a] uppercase">
+                    <span className="inline-flex items-center gap-1">
+                      <Calendar className="h-3 w-3 opacity-85" />
                       {event.dateLabel}
-                      {event.timeLabel ? ` · ${event.timeLabel}` : ''}
                     </span>
+                    {event.timeLabel && (
+                      <>
+                        <span className="text-[#ebd38a]/40" aria-hidden="true">|</span>
+                        <span className="inline-flex items-center gap-1">
+                          <Clock className="h-3 w-3 opacity-85" />
+                          {event.timeLabel}
+                        </span>
+                      </>
+                    )}
                   </div>
 
-                  <p className="font-serif-lyric mt-1 text-sm italic text-[#ebd38a]">
+                  <p className="font-serif-lyric mt-2.5 text-sm italic text-[#ebd38a]/95">
                     {event.subtitle}
                   </p>
 
