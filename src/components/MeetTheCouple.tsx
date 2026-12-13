@@ -20,16 +20,13 @@ export const MeetTheCouple: React.FC = () => {
 
   return (
     <>
-      <KorvaiBorder topColor="#1a2552" bottomColor="#0e4a3e" />
+      <KorvaiBorder topColor="#f8efe0" bottomColor="#0e4a3e" />
       <section
         ref={stageRef}
         className="bg-[#0e4a3e] px-6 py-14 text-center text-[#fbf3e2]"
       >
         <ScrollReveal>
-          <p className="font-indic text-xs tracking-[0.2em] text-[#ebd38a]/90 uppercase">
-            ವಧು ಮತ್ತು ವರ
-          </p>
-          <h2 className="font-display mt-1 text-2xl sm:text-3xl tracking-[0.14em] text-[#ebd38a]">
+          <h2 className="font-display text-2xl sm:text-3xl tracking-[0.14em] text-[#ebd38a]">
             Meet the Bride &amp; Groom
           </h2>
         </ScrollReveal>

@@ -22,3 +22,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Raw unbundled design source archives
+Wedding assets/
+Wedding assets.zip

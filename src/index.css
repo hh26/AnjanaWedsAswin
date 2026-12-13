@@ -43,7 +43,7 @@ body {
 }
 
 .font-indic {
-  font-family: 'Noto Serif Kannada', 'Noto Serif Tamil', 'Noto Serif Devanagari', Georgia, serif;
+  font-family: 'Noto Serif Devanagari', Georgia, serif;
 }
 
 /* Subtle parchment paper texture */
@@ -53,6 +53,11 @@ body {
     radial-gradient(rgba(126, 20, 22, 0.04) 1px, transparent 0);
   background-size: 28px 28px;
   background-position: 0 0, 14px 14px;
+}
+
+.kalamkari-paper {
+  background-size: cover;
+  background-position: center;
 }
 
 /* Floating ambient particles (compositor-only transform & opacity) */

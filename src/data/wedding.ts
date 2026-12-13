@@ -1,21 +1,20 @@
 export interface CeremonyEvent {
   id: string;
   title: string;
-  indicTitle: string;
   subtitle: string;
   dateLabel: string;
   timeLabel: string;
   venueName: string;
   venueAddress: string;
   mapsQuery: string;
-  calendarStartIso: string; // YYYYMMDDTHHMMSS
+  calendarStartIso: string;
   calendarEndIso: string;
   description: string;
-  attire: string;
   themeBg: string;
-  themeAccent: string;
+  borderAccent: string;
+  borderSecondary: string;
   particleKind: 'petals' | 'marigold' | 'lights' | 'jasmine';
-  artworkKey: 'vritham' | 'nichayathartham' | 'jaanavasam' | 'muhurtham' | 'reception';
+  artworkKey: 'nichayathartham' | 'jaanavasam' | 'muhurtham' | 'reception';
 }
 
 export interface InfoTile {
@@ -33,32 +32,41 @@ export interface TravelItem {
   mapsQuery?: string;
 }
 
+const FULL_VENUE_ADDRESS =
+  'No 220, Chennai - Theni Hwy, Kamakshi Colony, Chromepet, Tambaram, Tamil Nadu 600044 (Opp. Chrompet Railway Station)';
+
 export const WEDDING_DATA = {
   couple: {
-    bride: 'Anjana',
+    bride: 'Lakshmi',
     groom: 'Aswin',
-    brideFull: 'Anjana',
+    brideFull: 'Lakshmi',
     groomFull: 'Aswin',
-    hashtag: '#AnjanaWedsAswin',
+    hashtag: '#LakshmiWedsAswin',
     year: '2027',
     storyNote:
-      'Rooted in Kannadiga warmth, filter-kaapi mornings, and timeless traditions — our two families come together in Chennai to celebrate a lifetime of love, laughter, and togetherness.',
+      'Two hearts, one shared filter-kaapi morning ritual, and a lifetime of temple-town adventures. We cannot wait to welcome you as our families unite in Chennai.',
   },
   hero: {
     dateLine: 'Wednesday, 10 March 2027',
     cityLine: 'Ananda Thirumana Maligai · Chrompet, Chennai',
     blessingSanskrit: 'ॐ श्री गणेशाय नमः',
-    blessingKannada: 'ಶ್ರೀ ಗಣೇಶಾಯ ನಮಃ',
   },
   families: {
     grandparentsLine:
-      'With the blessings of our elders and grandparents, our families joyfully',
+      'With hearts full of joy, we look forward to your presence and blessings to celebrate the aikyam of',
     inviteVerb: 'INVITE',
     inviteLine: 'you to join us in the wedding celebrations of',
-    brideParents: 'Bride’s Family',
-    brideOrigin: 'Bengaluru & Chennai',
-    groomParents: 'Groom’s Family',
-    groomOrigin: 'Bengaluru & Chennai',
+    groomParents: 'Sri C.R. Ragothaman & Smt. N. Jayachitra',
+    groomSiblings: 'With Sow. R. Akshaya',
+    brideParents: 'Sri S. Narasimman & Smt. N. Gowri',
+    brideSiblings: 'With Smt. N. Akshaya',
+  },
+  venue: {
+    name: 'Ananda Thirumana Maligai',
+    shortLocation: 'Chrompet, Chennai',
+    address: FULL_VENUE_ADDRESS,
+    landmark: 'Opp. Chrompet Railway Station',
+    mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
   },
   muhurthamIso: '2027-03-10T07:30:00+05:30',
   keyDates: [
@@ -83,102 +91,78 @@ export const WEDDING_DATA = {
   ],
   ceremonies: [
     {
-      id: 'vritham',
-      title: 'VRITHAM',
-      indicTitle: 'ವ್ರತಂ',
-      subtitle: 'Sacred Purification & Kaappu Kattu',
-      dateLabel: 'Mon · 8 Mar 2027',
-      timeLabel: '7:30 AM – 9:30 AM',
-      venueName: 'Ananda Thirumana Maligai, Chrompet',
-      venueAddress: 'Chrompet, Chennai',
-      mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
-      calendarStartIso: '20270308T073000',
-      calendarEndIso: '20270308T093000',
-      description:
-        'A serene morning ritual invoking ancestral blessings, tying the sacred turmeric thread (kaappu) and lighting the ceremonial homam before festivities begin.',
-      attire: 'Traditional Silk Saree & Panchakacham / Veshti',
-      themeBg: '#9a5f08',
-      themeAccent: '#f2c864',
-      particleKind: 'marigold',
-      artworkKey: 'vritham',
-    },
-    {
       id: 'nichayathartham',
       title: 'NICHIYADARTHAM',
-      indicTitle: 'ನಿಶ್ಚಿತಾರ್ಥ',
       subtitle: 'Formal Betrothal & Lagna Patrika',
       dateLabel: 'Tue · 9 Mar 2027',
       timeLabel: '10:00 AM Onwards',
-      venueName: 'Ananda Thirumana Maligai, Chrompet',
-      venueAddress: 'Chrompet, Chennai',
+      venueName: 'Ananda Thirumana Maligai',
+      venueAddress: FULL_VENUE_ADDRESS,
       mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
       calendarStartIso: '20270309T100000',
       calendarEndIso: '20270309T130000',
       description:
-        'Both Kannadiga families exchange tambulam, Mysore silks, and blessings as the Lagna Patrika is read aloud beside the glowing brass kuthuvilakku.',
-      attire: 'Mysore Silk Saree & Traditional Veshti',
-      themeBg: '#0b4a3a',
-      themeAccent: '#1a7558',
+        'Both families exchange tambulam, silks, and blessings as the Lagna Patrika is read aloud beside the glowing brass kuthuvilakku.',
+      themeBg: '#f8efe0',
+      borderAccent: '#8b1e20',
+      borderSecondary: '#c9a24a',
       particleKind: 'jasmine',
       artworkKey: 'nichayathartham',
     },
     {
       id: 'jaanavasam',
       title: 'JAANAVASAM',
-      indicTitle: 'ಜಾನವಾಸ',
-      subtitle: 'Groom’s Evening Procession & Nadaswaram',
+      subtitle: 'Groom’s Palanquin Procession & Nadaswaram',
       dateLabel: 'Tue · 9 Mar 2027',
       timeLabel: '6:00 PM Onwards',
-      venueName: 'Ananda Thirumana Maligai, Chrompet',
-      venueAddress: 'Chrompet, Chennai',
+      venueName: 'Ananda Thirumana Maligai',
+      venueAddress: FULL_VENUE_ADDRESS,
       mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
       calendarStartIso: '20270309T180000',
       calendarEndIso: '20270309T203000',
       description:
-        'A joyful twilight procession with jasmine garlands, nadaswaram melodies, and warm brass lanterns welcoming the groom to the wedding mandapa.',
-      attire: 'Festive Silk Kurta, Lehenga or Mysore Silk',
-      themeBg: '#5c2c16',
-      themeAccent: '#d98a3c',
+        'A joyful twilight procession with the royal pallak (palanquin), jasmine garlands, nadaswaram & thavil melodies, and warm brass lanterns.',
+      themeBg: '#f8efe0',
+      borderAccent: '#8b1e20',
+      borderSecondary: '#c9a24a',
       particleKind: 'lights',
       artworkKey: 'jaanavasam',
     },
     {
       id: 'muhurtham',
       title: 'MUHURTHAM',
-      indicTitle: 'ಶುಭ ಮುಹೂರ್ತ',
-      subtitle: 'Kashi Yatre, Oonjal, Dhare Herdu & Mangalya Dharanam',
+      subtitle: 'Kashi Yatre, Oonjal & Mangalya Dharanam',
       dateLabel: 'Wed · 10 Mar 2027',
       timeLabel: '7:30 AM – 9:00 AM',
-      venueName: 'Ananda Thirumana Maligai, Chrompet',
-      venueAddress: 'Chrompet, Chennai',
+      venueName: 'Ananda Thirumana Maligai',
+      venueAddress: FULL_VENUE_ADDRESS,
       mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
       calendarStartIso: '20270310T073000',
       calendarEndIso: '20270310T090000',
       description:
-        'Sacred Kannadiga wedding rituals — Kashi Yatre, Jeerige Bella, Dhare Herdu, and tying the Mangalya beneath a jasmine-draped mandapam — followed by a grand banana-leaf feast.',
-      attire: 'Classic Mysore / Kanjeevaram Silk & Angavastram',
-      themeBg: '#6e1012',
-      themeAccent: '#a3221f',
+        'Sacred wedding rituals — Kashi Yatre, Oonjal, and tying the Mangalya beneath a jasmine-draped mandapam — followed by a grand banana-leaf feast.',
+      themeBg: '#f8efe0',
+      borderAccent: '#8b1e20',
+      borderSecondary: '#c9a24a',
       particleKind: 'petals',
       artworkKey: 'muhurtham',
     },
     {
       id: 'reception',
       title: 'RECEPTION',
-      indicTitle: 'ಆರತಕ್ಷತೆ',
       subtitle: 'Evening Blessings & Celebratory Dinner',
       dateLabel: 'Wed · 10 Mar 2027',
       timeLabel: '7:00 PM Onwards',
-      venueName: 'Ananda Thirumana Maligai, Chrompet',
-      venueAddress: 'Chrompet, Chennai',
+      venueName: 'Ananda Thirumana Maligai',
+      venueAddress: FULL_VENUE_ADDRESS,
       mapsQuery: 'Ananda Thirumana Maligai Chromepet Chennai',
       calendarStartIso: '20270310T190000',
       calendarEndIso: '20270310T223000',
       description:
-        'An evening under warm festoon lights with music, heartfelt wishes, and a celebratory South Indian & Karnataka-inspired banquet.',
-      attire: 'Evening Silk, Bandhgala, Saree or Gown',
-      themeBg: '#1a2552',
-      themeAccent: '#2e3f86',
+        'An evening under warm festoon lights with music, heartfelt wishes, and a celebratory South Indian banquet.',
+      themeBg: '#f8efe0',
+      borderAccent: '#8b1e20',
+      borderSecondary: '#c9a24a',
       particleKind: 'lights',
       artworkKey: 'reception',
     },
@@ -186,7 +170,7 @@ export const WEDDING_DATA = {
   thingsToKnow: [
     {
       label: 'HASHTAG',
-      value: '#AnjanaWedsAswin',
+      value: '#LakshmiWedsAswin',
       detail: 'Tag your candid moments & filter-kaapi cheers!',
       icon: 'hash',
     },
@@ -203,9 +187,9 @@ export const WEDDING_DATA = {
       icon: 'shirt',
     },
     {
-      label: 'PARKING & VALET',
-      value: 'On-Site Parking',
-      detail: 'Dedicated parking & guest drop-off right at Ananda Thirumana Maligai, Chrompet.',
+      label: 'PARKING & LANDMARK',
+      value: 'Opp. Chrompet Railway Station',
+      detail: 'Dedicated on-site parking & guest drop-off right at Ananda Thirumana Maligai on GST Road.',
       icon: 'car',
     },
   ] as InfoTile[],
@@ -219,13 +203,13 @@ export const WEDDING_DATA = {
     },
     {
       category: 'RAILWAY',
-      title: 'Tambaram & MGR Chennai Central',
-      distance: '10 mins (Tambaram) · 45 mins (Central)',
-      details: 'Overnight & daytime trains from Bengaluru (Shatabdi, Vande Bharat, Lalbagh, Kaveri Express) connect easily; suburban trains also stop at Chrompet Station.',
+      title: 'Chrompet, Tambaram & MGR Chennai Central',
+      distance: 'Right opposite Chrompet Station',
+      details: 'Suburban trains from Beach/Tambaram stop directly opposite the hall; Bengaluru trains (Shatabdi, Vande Bharat, Lalbagh, Kaveri Express) connect via Chennai Central.',
       mapsQuery: 'Chromepet Railway Station Chennai',
     },
   ] as TravelItem[],
   footer: {
-    closingMessage: 'Our families look forward to welcoming you with love and blessings.',
+    closingMessage: 'With hearts full of joy, our families look forward to your presence and blessings.',
   },
 };

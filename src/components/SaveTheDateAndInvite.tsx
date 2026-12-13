@@ -3,6 +3,7 @@ import { CalendarPlus, MapPin } from 'lucide-react';
 import ganeshaImg from '../assets/artworks/ganesha.jpg';
 import { WEDDING_DATA } from '../data/wedding';
 import { buildCalendarUrl, buildMapsUrl } from '../utils/links';
+import { KalamkariSlideFrame } from './KalamkariSlideFrame';
 import { KolamDivider, KorvaiBorder } from './Motifs';
 import { ScrollReveal } from './ScrollReveal';
 
@@ -11,54 +12,57 @@ export const SaveTheDateAndInvite: React.FC = () => {
 
   return (
     <>
-      {/* Save the Date */}
-      <KorvaiBorder topColor="#ead6b0" bottomColor="#7e1416" />
-      <section className="bg-[#7e1416] px-5 py-12 text-[#fbf3e2]">
+      {/* Save the Date (Kalamkari Terracotta-Parchment Slide, no cards) */}
+      <KorvaiBorder topColor="#ead6b0" bottomColor="#8b1e20" />
+      <KalamkariSlideFrame
+        bgColor="#f6e7cf"
+        accentColor="#8b1e20"
+        secondaryColor="#1f6b4e"
+        className="px-8 sm:px-10 py-14 text-center text-[#2b140f]"
+      >
         <ScrollReveal>
-          <p className="font-indic text-center text-xs tracking-[0.2em] text-[#ebd38a]/85 uppercase">
-            ಶುಭ ದಿನ
+          <p className="font-display pt-4 text-xs tracking-[0.22em] text-[#8b1e20] uppercase">
+            Mark Your Calendar
           </p>
-          <h2 className="font-display mt-1 text-center text-3xl tracking-[0.12em] text-[#ebd38a]">
+          <h2 className="font-display mt-1 text-3xl tracking-[0.12em] text-[#5a0f10]">
             Save the Date
           </h2>
         </ScrollReveal>
 
-        <div className="mt-7 grid gap-4 sm:grid-cols-2">
+        <div className="mt-7 grid gap-8 sm:grid-cols-2">
           {keyDates.map((item, idx) => (
             <ScrollReveal key={item.label} delay={idx * 0.08}>
-              <div className="flex h-full flex-col justify-between rounded-xl border border-[#c9a24a]/65 bg-[#0e4a3e] p-5 shadow-lg">
-                <div>
-                  <p className="font-display text-[11px] tracking-[0.18em] text-[#ebd38a] uppercase">
-                    {item.label}
-                  </p>
-                  <p className="mt-2 font-serif-lyric text-xl font-semibold text-[#fbf3e2]">
-                    {item.date}
-                  </p>
-                  <p className="text-sm text-[#fbf3e2]/85">{item.time}</p>
-                  <p className="mt-2 text-xs text-[#ebd38a]/90">{item.venue}</p>
-                </div>
+              <div className="flex flex-col items-center">
+                <p className="font-display text-[11px] tracking-[0.18em] text-[#8b1e20] uppercase">
+                  {item.label}
+                </p>
+                <p className="mt-2 font-serif-lyric text-2xl font-semibold text-[#2b140f]">
+                  {item.date}
+                </p>
+                <p className="text-sm text-[#2b140f]/85">{item.time}</p>
+                <p className="mt-1.5 text-xs text-[#7e1416]">{item.venue}</p>
 
-                <div className="mt-4 flex flex-wrap gap-2">
+                <div className="mt-4 flex flex-wrap justify-center gap-2">
                   <a
                     href={buildMapsUrl(item.mapsQuery)}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-temple inline-flex items-center gap-1.5 rounded-full border border-[#c9a24a]/70 bg-[#08332a] px-3.5 py-1.5 text-xs font-medium text-[#ebd38a]"
+                    className="btn-temple inline-flex items-center gap-1.5 rounded-full border border-[#8b1e20]/50 bg-[#fbf3e2] px-3.5 py-1.5 text-xs font-medium text-[#8b1e20]"
                   >
                     <MapPin className="h-3.5 w-3.5" />
                     Directions
                   </a>
                   <a
                     href={buildCalendarUrl({
-                      title: `${couple.bride} & ${couple.groom} — ${item.label}`,
+                      title: `${couple.groom} & ${couple.bride} — ${item.label}`,
                       startIso: item.calendarStartIso,
                       endIso: item.calendarEndIso,
                       location: item.venue,
-                      details: `Wedding celebration of ${couple.brideFull} & ${couple.groomFull}`,
+                      details: `Wedding celebration of ${couple.groomFull} & ${couple.brideFull}`,
                     })}
                     target="_blank"
                     rel="noreferrer"
-                    className="btn-temple inline-flex items-center gap-1.5 rounded-full bg-[#c9a24a] px-3.5 py-1.5 text-xs font-semibold text-[#2b140f]"
+                    className="btn-temple inline-flex items-center gap-1.5 rounded-full bg-[#8b1e20] px-3.5 py-1.5 text-xs font-semibold text-[#fbf3e2]"
                   >
                     <CalendarPlus className="h-3.5 w-3.5" />
                     Save
@@ -68,62 +72,62 @@ export const SaveTheDateAndInvite: React.FC = () => {
             </ScrollReveal>
           ))}
         </div>
-      </section>
+      </KalamkariSlideFrame>
 
-      {/* Ganesha Blessing & Formal Invite */}
-      <KorvaiBorder topColor="#7e1416" bottomColor="#fbf3e2" />
-      <section className="parchment-bg px-6 py-12 text-center text-[#2b140f]">
+      {/* Ganesha Blessing & Formal Family Invite (editorial typography, no cards) */}
+      <KorvaiBorder topColor="#8b1e20" bottomColor="#fbf3e2" />
+      <KalamkariSlideFrame
+        bgColor="#fbf3e2"
+        accentColor="#9c7a2e"
+        secondaryColor="#8b1e20"
+        showBells={false}
+        className="px-8 sm:px-10 py-14 text-center text-[#2b140f]"
+      >
         <ScrollReveal>
-          <div className="mx-auto w-36 sm:w-44 overflow-hidden rounded-full border-2 border-[#c9a24a]/50 bg-[#fbf3e2] p-1.5 shadow-md">
+          <div className="mx-auto w-36 sm:w-44 overflow-hidden rounded-full border-2 border-[#c9a24a]/60 bg-[#fbf3e2] p-1.5 shadow-md">
             <img
               src={ganeshaImg}
               alt="Lord Ganesha blessing"
-              className="h-full w-full rounded-full object-cover"
+              className="h-full w-full rounded-full object-cover mix-blend-multiply"
             />
           </div>
 
           <p className="font-indic mt-5 text-base font-semibold tracking-wide text-[#7e1416]">
             {hero.blessingSanskrit}
           </p>
-          <p className="font-indic mt-1 text-xs text-[#5a0f10]/80">
-            {hero.blessingKannada}
-          </p>
 
-          <p className="mx-auto mt-5 max-w-md font-serif-lyric text-base italic leading-relaxed text-[#2b140f]/85">
+          <p className="mx-auto mt-4 max-w-md font-serif-lyric text-base italic leading-relaxed text-[#2b140f]/85">
             {families.grandparentsLine}
           </p>
 
           <KolamDivider />
 
           <p className="font-display text-sm tracking-[0.26em] text-[#7e1416] uppercase">
-            {families.inviteVerb}
-          </p>
-          <p className="mt-1 font-serif-lyric text-lg text-[#2b140f]/90">
-            {families.inviteLine}
+            To Celebrate the Aikyam of
           </p>
 
-          <h3 className="font-script mt-3 text-4xl sm:text-5xl text-[#5a0f10]">
-            {couple.bride} &amp; {couple.groom}
+          <h3 className="font-display mt-2 text-3xl sm:text-4xl tracking-[0.1em] text-[#8b1e20]">
+            {couple.groom.toUpperCase()} <span className="font-script text-3xl text-[#9c7a2e] lowercase">and</span> {couple.bride.toUpperCase()}
           </h3>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 text-sm">
-            <div className="rounded-lg border border-[#c9a24a]/45 bg-[#fbf3e2]/80 px-4 py-3">
-              <p className="font-display text-[11px] tracking-[0.16em] text-[#7e1416] uppercase">
-                Bride’s Parents
+          <div className="mt-7 grid gap-6 sm:grid-cols-2 text-sm">
+            <div>
+              <p className="font-display text-[11px] tracking-[0.16em] text-[#8b1e20] uppercase">
+                S/o
               </p>
-              <p className="mt-1 font-medium text-[#2b140f]">{families.brideParents}</p>
-              <p className="text-xs text-[#2b140f]/70">{families.brideOrigin}</p>
+              <p className="mt-1 font-semibold text-[#2b140f]">{families.groomParents}</p>
+              <p className="mt-0.5 text-xs text-[#2b140f]/75">{families.groomSiblings}</p>
             </div>
-            <div className="rounded-lg border border-[#c9a24a]/45 bg-[#fbf3e2]/80 px-4 py-3">
-              <p className="font-display text-[11px] tracking-[0.16em] text-[#7e1416] uppercase">
-                Groom’s Parents
+            <div>
+              <p className="font-display text-[11px] tracking-[0.16em] text-[#8b1e20] uppercase">
+                D/o
               </p>
-              <p className="mt-1 font-medium text-[#2b140f]">{families.groomParents}</p>
-              <p className="text-xs text-[#2b140f]/70">{families.groomOrigin}</p>
+              <p className="mt-1 font-semibold text-[#2b140f]">{families.brideParents}</p>
+              <p className="mt-0.5 text-xs text-[#2b140f]/75">{families.brideSiblings}</p>
             </div>
           </div>
         </ScrollReveal>
-      </section>
+      </KalamkariSlideFrame>
     </>
   );
 };

@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 import { motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import silkBackdropImg from './assets/artworks/silk-backdrop.jpg';
-import { CeremonyChapter } from './components/CeremonyChapter';
+import { CeremoniesOnePage } from './components/CeremoniesOnePage';
 import { CountdownFooter } from './components/CountdownFooter';
+import { HandsPageBreak } from './components/HandsPageBreak';
 import { MeetTheCouple } from './components/MeetTheCouple';
-import { KorvaiBorder } from './components/Motifs';
 import { MusicToggle } from './components/MusicToggle';
 import { ParallaxHero } from './components/ParallaxHero';
 import { SaveTheDateAndInvite } from './components/SaveTheDateAndInvite';
@@ -88,17 +88,11 @@ export function App() {
 
         <SaveTheDateAndInvite />
 
-        {/* 5 Ceremony Chapters: Vritham, Nichiyadartham, Jaanavasam, Muhurtham, Reception */}
-        {WEDDING_DATA.ceremonies.map((event, idx) => {
-          const prevColor =
-            idx === 0 ? '#fbf3e2' : WEDDING_DATA.ceremonies[idx - 1].themeBg;
-          return (
-            <div key={event.id}>
-              <KorvaiBorder topColor={prevColor} bottomColor={event.themeBg} />
-              <CeremonyChapter event={event} isFirst={idx === 0} />
-            </div>
-          );
-        })}
+        {/* Hands Page-Break Transition (Gemini_Generated_Image (2)) */}
+        <HandsPageBreak />
+
+        {/* All Functions on One Page (Nichiyadartham, Jaanavasam, Muhurtham, Reception) */}
+        <CeremoniesOnePage />
 
         <MeetTheCouple />
         <ThingsAndTravel />

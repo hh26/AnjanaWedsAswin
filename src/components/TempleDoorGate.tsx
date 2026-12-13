@@ -130,7 +130,7 @@ export const TempleDoorGate: React.FC<TempleDoorGateProps> = ({ bride, groom, on
           </motion.svg>
 
           <span className="font-indic text-xs tracking-[0.2em] text-[#ebd38a]/90 uppercase">
-            ಶುಭ ವಿವಾಹ · ಶುಭ ಮುಹೂರ್ತ
+            ॐ शुभ विवाह
           </span>
           <h1 className="font-display mt-2 text-2xl sm:text-3xl tracking-[0.14em] text-[#fbf3e2]">
             {bride.toUpperCase()} &amp; {groom.toUpperCase()}
