@@ -36,30 +36,32 @@ export const SaveTheDateAndInvite: React.FC = () => {
 
           <KolamDivider color="#ebd38a" />
 
-          <p className="font-display text-sm tracking-[0.26em] text-[#ebd38a] uppercase">
+          <p className="font-display text-xs sm:text-sm tracking-[0.26em] text-[#ebd38a] uppercase">
             To Celebrate the Aikyam of
           </p>
 
-          <h3 className="font-display mt-2 text-3xl sm:text-4xl tracking-[0.1em] text-[#fbf3e2]">
-            {couple.bride.toUpperCase()} <span className="font-script text-3xl text-[#ebd38a] px-1">&amp;</span> {couple.groom.toUpperCase()}
+          <h3 className="font-display mt-3 flex flex-col items-center text-2xl sm:text-3xl tracking-[0.12em] text-[#fbf3e2]">
+            <span>{couple.bride.toUpperCase()}</span>
+            <span className="font-script my-0.5 text-2xl sm:text-3xl text-[#ebd38a]">&amp;</span>
+            <span>{couple.groom.toUpperCase()}</span>
           </h3>
 
-          <div className="mt-7 grid gap-6 sm:grid-cols-2 text-sm">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:gap-6 text-xs sm:text-sm">
             <div>
-              <p className="font-display text-[11px] tracking-[0.16em] text-[#ebd38a] uppercase">
+              <p className="font-display text-[11px] tracking-[0.18em] text-[#ebd38a] uppercase">
                 D/o
               </p>
-              <p className="mt-1 font-semibold text-[#fbf3e2]">
+              <p className="mt-1.5 font-semibold leading-relaxed text-[#fbf3e2]">
                 {families.brideFather}
                 <br />
                 {families.brideMother}
               </p>
             </div>
             <div>
-              <p className="font-display text-[11px] tracking-[0.16em] text-[#ebd38a] uppercase">
+              <p className="font-display text-[11px] tracking-[0.18em] text-[#ebd38a] uppercase">
                 S/o
               </p>
-              <p className="mt-1 font-semibold text-[#fbf3e2]">
+              <p className="mt-1.5 font-semibold leading-relaxed text-[#fbf3e2]">
                 {families.groomFather}
                 <br />
                 {families.groomMother}

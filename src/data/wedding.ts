@@ -41,7 +41,7 @@ export const WEDDING_DATA = {
     groom: 'Aswin',
     brideFull: 'Lakshmi Krishna',
     groomFull: 'Aswin',
-    hashtag: '#LakshmiKrishnaWedsAswin',
+    hashtag: '#LakshmiWedsAswin',
     year: '2027',
     storyNote:
       'Two hearts, one shared filter-kaapi morning ritual, and a lifetime of temple-town adventures. We cannot wait to welcome you as our families unite in Chennai.',
@@ -53,7 +53,7 @@ export const WEDDING_DATA = {
   },
   families: {
     grandparentsLine:
-      'With hearts full of joy, we look forward to your presence and blessings to celebrate the aikyam of',
+      'With hearts full of joy, we look forward to your presence and blessings',
     inviteVerb: 'INVITE',
     inviteLine: 'you to join us in the wedding celebrations of',
     brideFather: 'Sri S. Narasimman &',
