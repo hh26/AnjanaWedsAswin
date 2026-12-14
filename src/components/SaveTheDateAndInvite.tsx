@@ -29,12 +29,12 @@ export const SaveTheDateAndInvite: React.FC = () => {
         accentColor="#ebd38a"
         secondaryColor="#c9a24a"
         showBells={false}
-        className="px-8 sm:px-10 py-14 text-center text-[#fbf3e2]"
+        className="px-8 sm:px-10 pt-0 pb-14 text-center text-[#fbf3e2]"
       >
-        {/* Scroll-driven transition: hand holding 1 (apart) -> original hands-break (holding hands) */}
+        {/* Scroll-driven transition: hand holding 4 (apart) -> hand holding 3 (holding hands) */}
         <div
           ref={handsRef}
-          className="relative -mx-8 sm:-mx-10 flex h-44 sm:h-52 items-center justify-center overflow-hidden"
+          className="relative -mx-8 sm:-mx-10 flex aspect-[16/9] items-center justify-center overflow-hidden [mask-image:linear-gradient(to_bottom,black_93%,transparent_100%)]"
         >
           {!reduceMotion && (
             <motion.img
@@ -42,7 +42,7 @@ export const SaveTheDateAndInvite: React.FC = () => {
               alt=""
               aria-hidden="true"
               style={{ opacity: apartOpacity }}
-              className="pointer-events-none absolute h-[540px] sm:h-[600px] w-auto object-contain -rotate-90 drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
+              className="pointer-events-none absolute inset-0 h-full w-full object-contain object-center drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
               loading="lazy"
             />
           )}
@@ -50,7 +50,7 @@ export const SaveTheDateAndInvite: React.FC = () => {
             src={handsBreakImg}
             alt="Sacred union of Lakshmi Krishna and Aswin hands"
             style={reduceMotion ? undefined : { opacity: joinedOpacity }}
-            className="relative h-[540px] sm:h-[600px] w-auto object-contain -rotate-90 drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
+            className="relative h-full w-full object-contain object-center drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
             loading="lazy"
           />
         </div>
