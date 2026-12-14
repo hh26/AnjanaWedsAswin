@@ -44,10 +44,10 @@ export const WEDDING_DATA = {
     hashtag: '#LakshmiWedsAswin',
     year: '2027',
     storyNote:
-      'Two hearts, one shared filter-kaapi morning ritual, and a lifetime of temple-town adventures. We cannot wait to welcome you as our families unite in Chennai.',
+      'Life, in its quiet and beautiful ways, brought our paths together. Through familiar comforts, unexpected laughter and the understated joys of everyday moments, we found a companionship that made life all the more beautiful.\n\nAs our families unite and our stories intertwine, we look forward to weaving a lifetime of memories, surrounded by those we hold dearest, in the familiar embrace of Chennai.',
   },
   hero: {
-    dateLine: 'Wednesday, 10 March 2027',
+    dateLine: 'Wednesday, 10th March 2027',
     cityLine: 'Ananda Thirumana Maligai · Chrompet, Chennai',
     blessingSanskrit: 'ॐ श्री गणेशाय नमः',
   },
@@ -58,8 +58,10 @@ export const WEDDING_DATA = {
     inviteLine: 'you to join us in the wedding celebrations of',
     brideFather: 'Sri S. Narasimman &',
     brideMother: 'Smt. N. Gowri',
+    brideSister: 'With Smt. M. Akshaya',
     groomFather: 'Sri C.R. Ragothaman &',
     groomMother: 'Smt. N. Jayachitra',
+    groomSister: 'With Sow. R. Akshaya',
   },
   venue: {
     name: 'Ananda Thirumana Maligai',

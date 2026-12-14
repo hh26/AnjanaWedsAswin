@@ -31,9 +31,11 @@ export const MeetTheCouple: React.FC = () => {
           <p className="font-display mt-6 text-2xl sm:text-3xl tracking-[0.08em] text-[#ebd38a]">
             {WEDDING_DATA.couple.brideFull} &amp; {WEDDING_DATA.couple.groomFull}
           </p>
-          <p className="mx-auto mt-3 max-w-md font-serif-lyric text-base italic leading-relaxed text-[#fbf3e2]/90">
-            {WEDDING_DATA.couple.storyNote}
-          </p>
+          <div className="mx-auto mt-3 max-w-md space-y-3 font-serif-lyric text-base italic leading-relaxed text-[#fbf3e2]/90">
+            {WEDDING_DATA.couple.storyNote.split('\n\n').map((para, idx) => (
+              <p key={idx}>{para}</p>
+            ))}
+          </div>
         </div>
       </KalamkariSlideFrame>
       <KorvaiBorder topColor="#5a0f10" bottomColor="#042244" />

@@ -81,7 +81,6 @@ export function App() {
         )}
 
         <ParallaxHero
-          dateLine={WEDDING_DATA.hero.dateLine}
           bride={WEDDING_DATA.couple.bride}
           groom={WEDDING_DATA.couple.groom}
           cityLine={WEDDING_DATA.hero.cityLine}

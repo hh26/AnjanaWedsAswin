@@ -56,6 +56,7 @@ export const SaveTheDateAndInvite: React.FC = () => {
                 <br />
                 {families.brideMother}
               </p>
+              <p className="mt-1 text-xs text-[#fbf3e2]/80">{families.brideSister}</p>
             </div>
             <div>
               <p className="font-display text-[11px] tracking-[0.18em] text-[#ebd38a] uppercase">
@@ -66,6 +67,7 @@ export const SaveTheDateAndInvite: React.FC = () => {
                 <br />
                 {families.groomMother}
               </p>
+              <p className="mt-1 text-xs text-[#fbf3e2]/80">{families.groomSister}</p>
             </div>
           </div>
         </ScrollReveal>

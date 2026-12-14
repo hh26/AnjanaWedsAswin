@@ -8,14 +8,12 @@ import { MangoThoranam } from './Motifs';
 import { AmbientParticles } from './AmbientParticles';
 
 interface ParallaxHeroProps {
-  dateLine: string;
   bride: string;
   groom: string;
   cityLine: string;
 }
 
 export const ParallaxHero: React.FC<ParallaxHeroProps> = ({
-  dateLine,
   bride,
   groom,
   cityLine,
@@ -73,10 +71,14 @@ export const ParallaxHero: React.FC<ParallaxHeroProps> = ({
           Save the Date
         </p>
         <p className="font-display mt-1 text-xs sm:text-sm tracking-[0.2em] text-[#fbf3e2]/90 uppercase">
-          {dateLine}
+          Wednesday, 10<sup className="text-[0.7em] lowercase">th</sup> March 2027
         </p>
-        <h2 className="font-display mt-3 text-2xl sm:text-3xl tracking-[0.09em] text-[#fbf3e2] text-balance">
-          {bride.toUpperCase()} <span className="font-script text-3xl text-[#ebd38a] lowercase px-1">&amp;</span> {groom.toUpperCase()}
+        <h2 className="font-display mt-3 flex flex-col items-center text-2xl sm:text-3xl tracking-[0.09em] text-[#fbf3e2]">
+          <span>{bride.toUpperCase()}</span>
+          <span className="font-script my-0.5 text-2xl sm:text-3xl text-[#ebd38a]">
+            <span className="text-[0.8em]">W</span>eds
+          </span>
+          <span>{groom.toUpperCase()}</span>
         </h2>
         <p className="font-serif-lyric mt-1.5 text-sm sm:text-base italic text-[#ebd38a]">
           {cityLine}

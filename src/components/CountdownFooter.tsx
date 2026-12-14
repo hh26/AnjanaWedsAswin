@@ -18,10 +18,7 @@ export const CountdownFooter: React.FC = () => {
               {WEDDING_DATA.footer.closingMessage}
             </p>
 
-            <p className="font-display mt-5 text-2xl sm:text-3xl tracking-[0.08em] text-[#ebd38a]">
-              {WEDDING_DATA.couple.bride} &amp; {WEDDING_DATA.couple.groom}
-            </p>
-            <p className="font-display mt-1.5 text-xs tracking-[0.16em] text-[#ebd38a]/85">
+            <p className="font-display mt-5 text-lg sm:text-xl tracking-[0.16em] text-[#ebd38a]">
               {WEDDING_DATA.couple.hashtag} · {WEDDING_DATA.couple.year}
             </p>
           </div>
