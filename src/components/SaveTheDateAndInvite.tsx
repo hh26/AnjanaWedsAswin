@@ -1,4 +1,6 @@
-import React from 'react';
+import React, { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
+import handApartImg from '../assets/custom/hand-apart.webp';
 import handsBreakImg from '../assets/custom/hands-break.webp';
 import { WEDDING_DATA } from '../data/wedding';
 import { KalamkariSlideFrame } from './KalamkariSlideFrame';
@@ -7,6 +9,16 @@ import { ScrollReveal } from './ScrollReveal';
 
 export const SaveTheDateAndInvite: React.FC = () => {
   const { families, couple } = WEDDING_DATA;
+  const handsRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: handsRef,
+    offset: ['start 95%', 'start 32%'],
+  });
+
+  const apartOpacity = useTransform(scrollYProgress, [0.55, 0.92], [1, 0]);
+  const joinedOpacity = useTransform(scrollYProgress, [0.55, 0.92], [0, 1]);
 
   return (
     <>
@@ -19,17 +31,31 @@ export const SaveTheDateAndInvite: React.FC = () => {
         showBells={false}
         className="px-8 sm:px-10 py-14 text-center text-[#fbf3e2]"
       >
-        <ScrollReveal>
-          {/* Horizontal hands artwork extended edge-to-edge */}
-          <div className="-mx-8 sm:-mx-10 flex h-44 sm:h-52 items-center justify-center overflow-hidden">
-            <img
-              src={handsBreakImg}
-              alt="Sacred union of Lakshmi Krishna and Aswin hands"
-              className="h-[540px] sm:h-[600px] w-auto object-contain -rotate-90 drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
+        {/* Scroll-driven transition: hand holding 1 (apart) -> original hands-break (holding hands) */}
+        <div
+          ref={handsRef}
+          className="relative -mx-8 sm:-mx-10 flex h-44 sm:h-52 items-center justify-center overflow-hidden"
+        >
+          {!reduceMotion && (
+            <motion.img
+              src={handApartImg}
+              alt=""
+              aria-hidden="true"
+              style={{ opacity: apartOpacity }}
+              className="pointer-events-none absolute h-[540px] sm:h-[600px] w-auto object-contain -rotate-90 drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
               loading="lazy"
             />
-          </div>
+          )}
+          <motion.img
+            src={handsBreakImg}
+            alt="Sacred union of Lakshmi Krishna and Aswin hands"
+            style={reduceMotion ? undefined : { opacity: joinedOpacity }}
+            className="relative h-[540px] sm:h-[600px] w-auto object-contain -rotate-90 drop-shadow-[0_8px_18px_rgba(0,0,0,0.4)]"
+            loading="lazy"
+          />
+        </div>
 
+        <ScrollReveal>
           <p className="mx-auto mt-3 max-w-md font-serif-lyric text-base italic leading-relaxed text-[#fbf3e2]/90">
             {families.grandparentsLine}
           </p>
