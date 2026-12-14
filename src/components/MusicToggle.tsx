@@ -10,12 +10,14 @@ const START_OFFSET_SECONDS = 5;
 
 /**
  * Plays the background music (from https://youtu.be/PEZ3OP6LDTo) via native HTML5 Audio
- * starting at 0:05 directly when the temple doors open.
+ * starting at 0:05 when the temple doors open, and pauses automatically when the user
+ * switches tabs or leaves the mobile browser for another app.
  */
 export const MusicToggle: React.FC<MusicToggleProps> = ({ autoStartSignal }) => {
   const [isPlaying, setIsPlaying] = useState(false);
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const hasStartedOnceRef = useRef(false);
+  const userPausedRef = useRef(false);
 
   useEffect(() => {
     const audio = new Audio(bgMusicUrl);
@@ -33,7 +35,29 @@ export const MusicToggle: React.FC<MusicToggleProps> = ({ autoStartSignal }) => 
     );
     audioRef.current = audio;
 
+    const handleVisibilityChange = () => {
+      if (document.hidden) {
+        audio.pause();
+        setIsPlaying(false);
+      } else if (hasStartedOnceRef.current && !userPausedRef.current) {
+        audio
+          .play()
+          .then(() => setIsPlaying(true))
+          .catch(() => setIsPlaying(false));
+      }
+    };
+
+    const handlePageHide = () => {
+      audio.pause();
+      setIsPlaying(false);
+    };
+
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    window.addEventListener('pagehide', handlePageHide);
+
     return () => {
+      document.removeEventListener('visibilitychange', handleVisibilityChange);
+      window.removeEventListener('pagehide', handlePageHide);
       audio.pause();
       audioRef.current = null;
     };
@@ -42,6 +66,7 @@ export const MusicToggle: React.FC<MusicToggleProps> = ({ autoStartSignal }) => 
   const startMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
+    userPausedRef.current = false;
     if (!hasStartedOnceRef.current) {
       hasStartedOnceRef.current = true;
       try {
@@ -59,6 +84,7 @@ export const MusicToggle: React.FC<MusicToggleProps> = ({ autoStartSignal }) => 
   const stopMusic = () => {
     const audio = audioRef.current;
     if (!audio) return;
+    userPausedRef.current = true;
     audio.pause();
     setIsPlaying(false);
   };
